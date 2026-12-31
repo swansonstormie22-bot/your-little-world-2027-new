@@ -1,8 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8e8e7"><meta name="description" content="Your personal 2027 planner."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Your Little World — 2027</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e8e7">
+<meta name="description" content="Your personal 2027 planner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Your Little World — 2027</title>
 <style>
 :root{--bg:#fff9f5;--paper:#fff;--ink:#49383a;--muted:#927b7d;--pink:#f4dadd;--red:#a83d4b;--line:#eedfe0;--cream:#fbf0e5}
 [data-theme=dark]{--bg:#211b1d;--paper:#302629;--ink:#f8e9e8;--muted:#c2aeb0;--pink:#59383e;--red:#ff9aaa;--line:#503a3f;--cream:#3a2e2b}
@@ -24,7 +29,8 @@ footer{text-align:center;color:var(--muted);padding:20px}a{color:var(--red)}
 const pages=['Home','Vision','Goals','Monthly','Habits','Money','Anthea','Watchlist','Dates','Notes'];
 const defaults={theme:'light',vision:'',goals:['Academics / education','College / future career','Personal growth / mindset','Relationships / friendships','Health / wellness','Financial habits / saving','Hobbies / creativity','Self-care / personal routines','Organization / discipline'],habits:['Workout','Water','Anthea writing — 15 min','Duolingo','Use planner','Makeup / self-care','Reading','Sleep routine','Less scrolling','Room organization'],watch:'',dates:'',notes:'',monthly:'',money:'',anthea:''};
 let data={...defaults,...JSON.parse(localStorage.getItem('ylw2027')||'{}')};
-let page='Home';const save=()=>localStorage.setItem('ylw2027',JSON.stringify(data));
+let page='Home';
+const save=()=>localStorage.setItem('ylw2027',JSON.stringify(data));
 const nav=document.querySelector('#nav'),app=document.querySelector('#app');
 function field(key,placeholder='Write here…',area=true){return `<textarea data-key="${key}" placeholder="${placeholder}">${data[key]||''}</textarea>`}
 function card(title,body){return `<section class="card"><h3>${title}</h3>${body}</section>`}
@@ -32,12 +38,12 @@ function render(){
  nav.innerHTML=pages.map(p=>`<button class="${p===page?'active':''}" data-page="${p}">${p}</button>`).join('');
  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
  let content='';
- if(page==='Home') content=`<div class="hero"><span class="pill">2027 · a fresh chapter</span><h1>Welcome to your little world.</h1><p>A space to plan gently, make progress, and keep the little things that matter.</p><div class="quote">“Small steps still move you forward.”</div></div><div class="grid">${card('Today’s focus',field('focus','What matters today?'))}${card('Top 3 priorities',field('priorities','1. …\\n2. …\\n3. …'))}${card('Upcoming reminders',field('reminders','Dates, deadlines, reminders…'))}${card('A little progress',`<p class="muted">Your planner is saved on this device in this browser.</p><p>Keep showing up in ways that count.</p>`)}</div>`;
+ if(page==='Home') content=`<div class="hero"><span class="pill">2027 · a fresh chapter</span><h1>Welcome to your little world.</h1><p>A space to plan gently, make progress, and keep the little things that matter.</p><div class="quote">“Small steps still move you forward.”</div></div><div class="grid">${card('Today’s focus',field('focus','What matters today?'))}${card('Top 3 priorities',field('priorities','1. …\n2. …\n3. …'))}${card('Upcoming reminders',field('reminders','Dates, deadlines, reminders…'))}${card('A little progress',`<p class="muted">Your planner is saved on this device in this browser.</p><p>Keep showing up in ways that count.</p>`)}</div>`;
  if(page==='Vision') content=`<h2>Vision board 🍒</h2><p class="muted">Collect the ideas, places, words, and moments you want your year to hold.</p>${card('Your 2027 vision',field('vision','Dreams, inspiration, image links, quotes…'))}${card('Image ideas','<p class="muted">Add your own pictures by keeping them in a folder alongside this website, or paste image links into your vision notes.</p>')}`;
  if(page==='Goals') content=`<h2>Goals & intentions</h2><p class="muted">Your nine life areas. Add your own next steps when you are ready.</p><div class="grid">${data.goals.map((g,i)=>card(g,`<textarea data-key="goal${i}" placeholder="What would progress look like?">${data['goal'+i]||''}</textarea>`)).join('')}</div>`;
  if(page==='Monthly') content=`<h2>Monthly pages</h2><p class="muted">Use this page for each month; duplicate your notes when you start a new month.</p>${card('Month',`<select id="month">${['January','February','March','April','May','June','July','August','September','October','November','December'].map(m=>`<option>${m}</option>`).join('')}</select>`)}<div class="grid">${card('Monthly goals',field('monthly','Goals, calendar notes, dates and deadlines…'))}${card('Habit focus',field('monthhabit','What habits are you focusing on?'))}${card('Budget & favorites',field('monthbudget','Budget, favorites, memories…'))}${card('Wins & reflection',field('monthreflect','What went well? What did you learn?'))}${card('Monthly refresh',field('refresh','Instagram bio, colors, little aesthetic refresh…'))}</div>`;
  if(page==='Habits') content=`<h2>Habit tracker</h2><p class="muted">Check in without aiming for perfection.</p><div class="grid">${data.habits.map((h,i)=>card(h,`<label class="check"><input type="checkbox" data-check="habit${i}" ${data['habit'+i]?'checked':''}> Done today</label>`)).join('')}</div>${card('Weekly movement plan','<p>Mon · Lower body &nbsp; Tue · Core + cardio &nbsp; Thu · Upper body &nbsp; Sat · Fun full-body movement</p><p class="muted">Take rest days, adjust to your energy, and keep movement enjoyable.</p>')}`;
- if(page==='Money') content=`<h2>Money corner</h2><div class="grid">${card('Paycheck log',field('paychecks','Date · amount · notes…'))}${card('Savings tracker',field('savings','What you have saved and what it is for…'))}${card('Spending tracker',field('spending','Date · item · amount…'))}${card('Savings goals',field('moneygoals','Things you are saving toward…'))}${card('Wants vs. needs',field('wantsneeds','Think it through…'))}${card('Monthly money reflection',field('moneyreflect','What worked this month?'))}</div>`;
+ if(page==='Money') content=`<h2>Money corner</h2><div class="grid">${card('Paycheck log',field('paychecks','Date · amount · notes…'))}${card('Savings tracker',field('savings','What you have saved and what it is for…'))}${card('Spending tracker',field('spending','Date · item · amount…'))}${card('Savings goals',field('moneygoals','Things you are saving toward…'))}${card('Wants vs needs',field('wantsneeds','Think it through…'))}${card('Monthly money reflection',field('moneyreflect','What worked this month?'))}</div>`;
  if(page==='Anthea') content=`<h2>Anthea’s writing studio ✍</h2><p class="muted">A home for your story progress and ideas. Your words stay yours.</p><div class="grid">${card('Chapter tracker',field('chapters','Chapter · status · notes…'))}${card('Character notes',field('characters','Character details and questions…'))}${card('Writing progress',field('anthea','Writing sessions and progress…'))}${card('Idea shelf',field('ideas','Scenes, questions, inspiration…'))}</div>`;
  if(page==='Watchlist') content=`<h2>Movie & TV watchlist</h2>${card('To watch / watching / finished',field('watch','Title · type · status · rating or thoughts…'))}`;
  if(page==='Dates') content=`<h2>Birthdays & important dates</h2>${card('Dates to remember',field('dates','Date · occasion · reminder…'))}`;
@@ -47,6 +53,11 @@ function render(){
  app.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{data[el.dataset.check]=el.checked;save()});
 }
 document.querySelector('#theme').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=data.theme;save()};
-document.documentElement.dataset.theme=data.theme;render();\nif ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+document.documentElement.dataset.theme=data.theme;
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
-</body></html>
+</body>
+</html>
